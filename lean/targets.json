@@ -9,5 +9,36 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-180826-F088-ChenChuQianShenMultiQutritCSSeparability",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every natural number $d\\ge 3$, is every completely symmetric density matrix $\\rho$ on $(\\mathbb{C}^3)^{\\otimes d}$ fully separable? Full separability requires a finite family of strictly positive real weights $p_s$ summing to one and, for every summand $s$ and every $1\\le k\\le d$, a unit vector $v_{s,k}\\in\\mathbb{C}^3$ giving the decomposition\n\n$$\n\\rho=\\sum_{s=1}^{m} p_s\\,|\\psi_s\\rangle\\langle\\psi_s|,\\qquad\n\\psi_s=\\bigotimes_{k=1}^{d} v_{s,k}.\n$$",
+          "title": "Are completely symmetric multi-qutrit states fully separable?",
+          "value": "The question asks whether invariance under every permutation of the $2d$ index positions forces a convex decomposition into pure product states at local dimension three."
+        },
+        "zh": {
+          "statement": "对每个满足 $d\\ge 3$ 的自然数 $d$，$(\\mathbb{C}^3)^{\\otimes d}$ 上的每个完全对称密度矩阵 $\\rho$ 是否都全可分？全可分要求存在有限个和为一的严格正实权重 $p_s$，并且对每个求和指标 $s$ 和每个 $1\\le k\\le d$ 存在单位向量 $v_{s,k}\\in\\mathbb{C}^3$，使得\n\n$$\n\\rho=\\sum_{s=1}^{m} p_s\\,|\\psi_s\\rangle\\langle\\psi_s|,\\qquad\n\\psi_s=\\bigotimes_{k=1}^{d} v_{s,k}.\n$$",
+          "title": "多 qutrit 完全对称态是否全可分？",
+          "value": "本题考查在局部维数为三时，矩阵元在全部 $2d$ 个指标位置的任意排列下保持不变，是否足以保证密度矩阵具有纯积态的凸分解。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Lin Chen",
+          "Delin Chu",
+          "Lilong Qian",
+          "Yi Shen"
+        ],
+        "locator": "arXiv:1812.04182v4, §VI, Conclusion, item 2, p. 14. “Are multi-qutrit CS states separable?” In the v4 TeX source, line 1857. Definitions 1 and 2(2) on p. 3 fix the terms. The domain starts at d = 3, following the separate bipartite treatment in §IV.B.",
+        "path": "README.md",
+        "prior_credit": "Chen, Chu, Qian and Shen pose the question in §VI, item 2. The TrureTuring contributors formalize a completely symmetric three-qutrit density matrix with no fully separable decomposition. The fixed result refutes the universal assertion for d ≥ 3.",
+        "revision": "a9b2f12854a2153c4f97229b2ee0826dc4f258d8",
+        "sha256": "baed97edef82f46937dca6b0ea3c688d3ad95ec95bc0d3222e3432b2241168b6"
+      },
+      "state": "preparing",
+      "target_digest": "9c0e9d03b6444562615323cfda3aaa818042b9baf620c5691ff2227bb09e2095"
+    }
+  }
 }
