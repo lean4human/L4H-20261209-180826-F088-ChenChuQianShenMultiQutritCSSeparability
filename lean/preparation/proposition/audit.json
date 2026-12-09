@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The source discusses the two-qutrit boundary in §IV.B and lists multi-qutrit systems separately in Conclusion item 2. The Lean range includes d equal to three.",
+      "clause": "source-question",
+      "conclusion": "The target states the affirmative implication. Proof of its negation answers item 2 in the negative, as the separately cited three-party result does.",
+      "definitions": "Definition 1 fixes complete symmetry and Definition 2(2) expressly makes separability mean full separability in multipartite systems.",
+      "dependencies": "The interpretation uses the source question, Eqs. (1)–(4) and Definitions 1 and 2. The target needs only Mathlib for those definitions.",
+      "hypotheses": "The source term state imports Eq. (2) and unit trace. The abbreviation CS imports Eq. (10), which requires entry invariance under all index permutations.",
+      "nonvacuity": "The all-zero product projector is a state of the required dimension and obeys every permutation equality, so item 2 has instances in each allowed dimension.",
+      "quantifiers": "The yes-or-no question is read universally over all multi-qutrit CS states, so the Lean target takes every natural d at least three and then every density matrix of that size.",
+      "scope_and_credit": "The four paper authors posed item 2. The TrureTuring contributors provide the pinned later refutation of that item. Conjecture 1 has its own affirmative result in Theorem 14.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The case d = 3 satisfies the lower bound. The paper treats d = 2 in §IV.B. Each party has local dimension three throughout the quantified range.",
+      "clause": "universal-domain",
+      "conclusion": "For each admissible d and matrix the implication concludes full separability of that matrix, yielding one universal statement.",
+      "definitions": "A local qutrit has three basis positions. A tuple in the product basis is a function Fin d → Fin 3, so each matrix side has 3 to the d basis labels.",
+      "dependencies": "The binder uses Mathlib natural numbers, finite types, complex scalars and matrix indexing. The source coordinates are §II, Eqs. (7)–(9) and §VI, item 2.",
+      "hypotheses": "The natural-number lower bound selects the multipartite qutrit case. The two state predicates are then required for the very same matrix.",
+      "nonvacuity": "The domain contains d = 3, and each admitted product basis contains the all-zero tuple. Its rank-one projector supplies a density-matrix example.",
+      "quantifiers": "The first binder covers each natural d with 3 ≤ d. The next binder covers every complex square matrix on the d-qutrit product basis.",
+      "scope_and_credit": "The lower bound makes explicit item 2 as read alongside §IV.B. The pinned later theorem falsifies the resulting universal at three parties.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Trace one rules out the zero matrix and positive semidefiniteness permits singular states, as in the source treatment of low-rank states.",
+      "clause": "density",
+      "conclusion": "Density is one antecedent of the implication. Its conjunction with complete symmetry is the state class whose full separability is asked about.",
+      "definitions": "The source describes a Hermitian positive semidefinite matrix of trace one in §II. Mathlib PosSemidef includes the Hermitian condition.",
+      "dependencies": "The encoding uses Mathlib Matrix.PosSemidef and Matrix.trace, corresponding to the density definition and Eq. (2) on p. 2.",
+      "hypotheses": "The Lean conjunction imposes positive semidefiniteness and trace exactly one. The formula is over complex matrices indexed by the product basis.",
+      "nonvacuity": "The all-zero basis projector has sole nonzero diagonal entry one and a nonnegative quadratic form, so its density predicate is satisfied.",
+      "quantifiers": "For each admissible d and ρ, the density predicate is required before using complete symmetry to infer the stated separability.",
+      "scope_and_credit": "The normalization and positivity come from the paper. The pinned refutation separately supplies state_psd and state_trace for its fixed matrix.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Mixed permutations such as exchanging one ket and one bra position are included. Splitting the resulting tuple returns two d-component indices.",
+      "clause": "complete-symmetry",
+      "conclusion": "The equality has the permuted row and column as its left arguments and the original row and column on the right, exactly as in Eq. (10).",
+      "definitions": "Equiv.Perm (Fin d ⊕ Fin d) permutes the disjoint union of the ket and bra positions. Sum.elim reads the corresponding entry from the original row or column tuple.",
+      "dependencies": "The formalization uses Mathlib Equiv.Perm and the sum-type eliminator. Universal quantification also permits the inverse-permutation convention.",
+      "hypotheses": "The state hypothesis uses arbitrary joint index permutations, including those that exchange a row position with a column position in the given basis.",
+      "nonvacuity": "The all-zero basis projector has a nonzero entry exactly when every combined index is zero, which is invariant under all of these permutations.",
+      "quantifiers": "For each pair of row and column tuples and every permutation of their 2d combined positions, the two entries must agree.",
+      "scope_and_credit": "This is the paper’s Definition 1, Eq. (10). The fixed result uses the same equality and establishes it for its counterexample via state_cs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty finite family cannot sum to one. A single-term decomposition is allowed when its unique real coefficient is one.",
+      "clause": "convex-weights",
+      "conclusion": "The weights form a convex combination of the product projectors in the separability conclusion. Zero coefficients can be omitted from a convex sum.",
+      "definitions": "The real weights and their finite sum describe the convex coefficients in Eq. (1). Fin n indexes the same summands as the displayed range from one to m.",
+      "dependencies": "The encoding uses real scalars, Mathlib finite sums and the real-to-complex coercion for scalar multiplication of matrices.",
+      "hypotheses": "The positive-weight and unit-sum conditions are invariants on the existential decomposition, under the two outer hypotheses on the density matrix.",
+      "nonvacuity": "The one-term product projector decomposition has coefficient one, which fulfills both strict positivity and normalization.",
+      "quantifiers": "The decomposition chooses a finite natural size n and a real-valued weight function on Fin n, then tests strict positivity for each summand.",
+      "scope_and_credit": "Equation (1) explicitly gives positive weights totaling one, and Definition 2(2) uses that decomposition convention for full multipartite separability.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same construction applies at d = 3 and to a one-term mixture. Normalizing nonzero factors of a pure product projector preserves its direction, with Eq. (1) normalizing the convex weights.",
+      "clause": "product-projectors",
+      "conclusion": "The matrix equality expresses ρ as the sum of the weighted product projectors. Definition 2(2) uses this full decomposition across all the parties.",
+      "definitions": "Each factor is a complex three-coordinate vector. Its tensor product has coordinates given by piFamily, and vecMulVec with star is the outer product by its conjugate transpose.",
+      "dependencies": "The implementation uses Mathlib Complex.normSq, piFamily and Matrix.vecMulVec. Equations (3) and (4) specify the projector and its local tensor factors.",
+      "hypotheses": "The factor normalization uses the sum of Complex.normSq over the three local basis indices. Positive real coefficients and unit trace are consistent with unit rank-one projectors.",
+      "nonvacuity": "Choosing the local zero-label basis vector in every factor and the unique coefficient one gives a concrete product projector in the conclusion.",
+      "quantifiers": "One family of factors is chosen for all summands and all parties. Unit length is required for every pair of summand and party indices.",
+      "scope_and_credit": "The paper states the full multipartite separability convention in Definition 2(2). Theorem 14 concerns already separable CS states, and the downstream refutation targets item 2.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1a91e948cdb979c22dcb5b35d4c38c0f8f246d5c3977dfd26051bb4b3755c508",
+  "repository": "lean4human/L4H-20261209-180826-F088-ChenChuQianShenMultiQutritCSSeparability",
+  "reviewer_operation": "site-review-A4kpkf8Duh9FeFREvrpafvYyC3aqkZdb8_39jOkzo8A",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The entire question in §VI, item 2 is the affirmative universal implication fixed by the frozen manuscript. Equation (2) and the accompanying text give the density condition, Eqs. (7)–(10) determine the matrix indices and complete symmetry, and Definition 2(2) uses Eq. (1) and the product-state description in Eqs. (3)–(4) for full separability. The separate bipartite treatment in §IV.B fixes the scope of multi-qutrit here. The checked clauses account for the domain, both hypotheses and every part of the product-projector conclusion.",
+  "source_digest": "baed97edef82f46937dca6b0ea3c688d3ad95ec95bc0d3222e3432b2241168b6",
+  "target_id": "proposition"
+}
