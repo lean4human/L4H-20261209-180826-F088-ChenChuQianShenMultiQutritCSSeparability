@@ -24,6 +24,30 @@
           "value": "本题考查在局部维数为三时，矩阵元在全部 $2d$ 个指标位置的任意排列下保持不变，是否足以保证密度矩阵具有纯积态的凸分解。"
         }
       },
+      "review": {
+        "boundary_cases": "The tripartite case belongs to the domain. Section IV.B, Theorem 20 treats the bipartite case separately. The condition that the weight sum is one forces the finite decomposition to have at least one term.",
+        "correspondence": {
+          "conclusion": "There exists a finite convex decomposition into rank-one projectors onto products of unit complex local vectors, with strictly positive real weights summing to one.",
+          "correspondence": "The standard product basis identifies both matrix index types with Fin d → Fin 3. Sum.elim reads from the two halves of the combined tuple. piFamily gives tensor-product coordinates, and vecMulVec with star gives the rank-one projector.",
+          "definitions": "Equations (2)–(4), Definition 1 and Eq. (10), and Definition 2(2) with Eq. (1) give density, complete index symmetry and convex combinations of product projectors respectively.",
+          "hypotheses": "Each matrix is complex, positive semidefinite and trace one. Every permutation of the combined row and column index positions preserves its entries in the natural product basis.",
+          "reviewer": "site-review-A4kpkf8Duh9FeFREvrpafvYyC3aqkZdb8_39jOkzo8A",
+          "scope": "The ambient local dimension is three in each of at least three parties. Section IV.B addresses two parties separately. Conclusion item 2 gives no rank or local-support condition and asks a single yes-or-no question.",
+          "source_statement": "Conclusion item 2 asks whether multi-qutrit completely symmetric states are separable. Definition 2(2) specifies full separability for multipartite states."
+        },
+        "dependencies": "Target.lean imports Mathlib for matrices, complex positivity, finite permutations and multilinear coordinates. The pinned TrureTuring result supplies a separate proof of the negated target.",
+        "domains": "The number of parties is a natural number. Each local factor is complex three-dimensional. The coefficients of the density matrix are complex and the weights are real.",
+        "evidence": {
+          "audit_sha256": "ddfda1fab31afb6c371babb0abdd8e15978965c9ad4227eea184dee5ec3bc7e9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1a91e948cdb979c22dcb5b35d4c38c0f8f246d5c3977dfd26051bb4b3755c508"
+        },
+        "nonvacuity": "For every allowed d, the projector onto the all-zero product basis vector has unit trace and is positive semidefinite. Its entries are invariant under all index permutations, and the one-term decomposition has weight one.",
+        "preparer": "site-publication-a9b2f12854a2153c4f97229b2ee0826dc4f258d8",
+        "reviewer": "site-review-A4kpkf8Duh9FeFREvrpafvYyC3aqkZdb8_39jOkzo8A",
+        "source_sha256": "baed97edef82f46937dca6b0ea3c688d3ad95ec95bc0d3222e3432b2241168b6",
+        "target_digest": "9c0e9d03b6444562615323cfda3aaa818042b9baf620c5691ff2227bb09e2095"
+      },
       "source": {
         "authors": [
           "Lin Chen",
@@ -37,7 +61,7 @@
         "revision": "a9b2f12854a2153c4f97229b2ee0826dc4f258d8",
         "sha256": "baed97edef82f46937dca6b0ea3c688d3ad95ec95bc0d3222e3432b2241168b6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9c0e9d03b6444562615323cfda3aaa818042b9baf620c5691ff2227bb09e2095"
     }
   }
